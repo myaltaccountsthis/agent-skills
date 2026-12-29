@@ -1,0 +1,3 @@
+interface:
+  display_name: "Roblox Script Architecture"
+  short_description: "Structure Roblox server, shared and client scripts"
