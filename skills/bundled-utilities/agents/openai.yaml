@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bundled Utilities"
+  short_description: "Keep repository searches and command output focused"
+  default_prompt: "Use $bundled-utilities to find relevant source files with the tools already available."
