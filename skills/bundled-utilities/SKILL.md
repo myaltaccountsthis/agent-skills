@@ -1,6 +1,6 @@
 ---
 name: bundled-utilities
-description: Keep context small during repository searches, symbol lookups, targeted edits and log review on Windows, macOS, Linux or WSL. Use for efficient CLI, context-mode and Serena workflows or for checking and setting up these tools with approval.
+description: Search code, locate symbols, make targeted edits and filter logs with concise CLI output. Use for everyday repository work or to install, verify or repair Bundled Utilities on Windows, macOS, Linux or WSL.
 ---
 
 # Bundled Utilities
@@ -9,19 +9,17 @@ Follow the tool preferences below for repository reads. Skip setup when existing
 
 ## Keep context small
 
-- Read targeted line ranges. Avoid chaining large reads. For `exec_command`, start with `max_output_tokens` around 800–1200 and narrow the query if output is truncated.
-- Filter tool and skill catalogs by name before displaying results. Show only the relevant part of a tool description or skill. Never dump raw `ALL_TOOLS` entries or full catalogs.
-- Count, filter or summarize data inside scripts before returning it. For example, return matching paths from a scene tree instead of printing every descendant.
-- Prefer CLI or MCP tools for routine checks. When visual comparison matters, combine variants into one contact sheet before viewing.
+- Default to focused CLI searches and targeted line ranges. Reuse earlier results until the files change.
+- Aim for 1,500 characters per routine result. Filter or count before printing. Avoid combining three or more file excerpts in one response. Expand only when needed for correctness.
+- Filter tool and skill catalogs by name. Never dump raw `ALL_TOOLS` entries or full catalogs.
+- Prefer CLI checks over screenshots. Combine related visual comparisons into one contact sheet.
 
-## Prefer MCP tools for repository reads
+## Optional integrations
 
-Choose the tool directly. Startup calls and hooks alone do not route subsequent reads.
-
-- For code navigation, prefer `mcp__serena__*` over `exec_command`. Call `initial_instructions` before coding and verify the active project. Use the symbol overview, definition and reference operations through `serena_repl` or the equivalent exposed tools. Read only the relevant bodies. If the backend is unavailable or results are incomplete, use context-mode for targeted text searches.
-- For other file reads, searches, logs and read-only checks, prefer `mcp__context_mode__ctx_*` over `exec_command`. Use `ctx_execute` for one focused read and `ctx_batch` for related checks. Query indexed results with `ctx_search` before repeating a command. Refresh results after edits.
-- Inside those calls, use `rtk` for verbose summaries such as `rtk git diff`. Use unfiltered output for parsing, exact review and diagnostics.
-- Fall back to bounded `exec_command` reads when MCP tools are unavailable, cannot access the target, or omit necessary detail. Preserve approval requirements and never retry a state-changing command just to recover output.
+- Try Serena for cross-file refactors or symbol lookups in large modules (roughly 250+ lines). Verify the active project and use `get_symbols_overview`, `find_symbol` or `find_referencing_symbols`. Read only the bodies you need. Cross-check incomplete results with `rg` before editing.
+- For Luau, check that the sourcemap is current when resolving Roblox imports. Use the project's `luau-lsp analyze` command for diagnostics when available.
+- Leave context-mode off by default. If already enabled, use it selectively for large logs or repeated queries over indexed data.
+- Use `rtk` for verbose summaries such as `rtk git diff`. Use raw output for parsing and exact diagnostics. Never repeat a state-changing command to recover output.
 - For repeated file searches, use an already connected FFF index after checking its root and freshness.
 
 ## Choose the smallest useful result
@@ -35,8 +33,8 @@ Choose the tool directly. Startup calls and hooks alone do not route subsequent 
 
 Examples assume PowerShell or a POSIX shell. Adapt quoting for other shells. When comparing methods, include tool arguments, returned output, retries, setup and elapsed time for the same correct result.
 
-## Missing utilities
+## Installation
 
-1. Check only the tools needed, once per environment. In PowerShell use `Get-Command rg -CommandType Application -ErrorAction SilentlyContinue`. In a POSIX shell use `command -v rg`. Check fd and fdfind. Verify identity before use, especially for sg, which can be unrelated to ast-grep. Check connected services separately.
-2. Use a fallback when practical. For requested setup or when a missing tool would materially help, follow [package lookup](references/setup.md). Present the exact proposed changes and get explicit confirmation before installing. A request to review or use the skill grants no setup permission.
-3. Ask before enabling global hooks or configuring integrations. After approval execute only the agreed changes, verify availability in the target shell or client and report what worked. If declined or unavailable, continue with the fallback and state any coverage limits.
+For normal use, skip setup. Use available tools or built-in alternatives. Check for `fdfind` if `fd` is missing.
+
+For installation, setup, verification or repair, read the [installation guide](references/install.md). Detect the environment, propose missing packages together, install only approved changes and verify each tool. Enable integrations or global hooks only with explicit approval.

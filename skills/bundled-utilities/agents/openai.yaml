@@ -1,4 +1,4 @@
 interface:
   display_name: "Bundled Utilities"
   short_description: "Focus code searches and log review with CLI and MCP tools"
-  default_prompt: "Use $bundled-utilities to locate a symbol and its callers. Use Serena and context-mode where available and return only relevant matches."
+  default_prompt: "Use $bundled-utilities to locate a symbol and its callers. Start with focused CLI searches and try Serena for cross-file references. Return only relevant matches."

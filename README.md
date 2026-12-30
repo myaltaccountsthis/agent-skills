@@ -2,7 +2,7 @@
 
 | Skill | When to use it |
 | --- | --- |
-| [Bundled Utilities](skills/bundled-utilities/SKILL.md) | Search a repository, edit specific lines, or narrow down noisy logs. See the [optional utility setup](skills/bundled-utilities/references/setup.md). |
+| [Bundled Utilities](skills/bundled-utilities/SKILL.md) | Search code, edit specific lines and filter logs. See the [utility installation guide](skills/bundled-utilities/references/install.md). |
 | [Educational Video](skills/educational-video/SKILL.md) | Plan a lesson, write narration, storyboard an explanation, or review an animated STEM video. |
 | [Roblox Script Architecture](skills/roblox-script-architecture/SKILL.md) | Decide which Roblox scripts own gameplay state, validate requests, and update the UI. |
 
@@ -15,6 +15,8 @@ npx skills add myaltaccountsthis/agent-skills --skill bundled-utilities -a codex
 npx skills add myaltaccountsthis/agent-skills --skill educational-video -a codex -g
 npx skills add myaltaccountsthis/agent-skills --skill roblox-script-architecture -a codex -g
 ```
+
+Installing Bundled Utilities adds the instructions only. To install the six command-line tools, ask your agent to “Install the core tools using $bundled-utilities.” It will check for existing tools and show the proposed changes first.
 
 ## Try locally
 

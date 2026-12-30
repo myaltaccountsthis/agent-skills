@@ -10,21 +10,15 @@ Use the `bundled-utilities` skill when available. Keep searches focused and outp
 
 If a tool is missing, use a built-in alternative. Ask before installing software or enabling global hooks.
 
-# Context and token discipline
+# Keep context small
 
-Prevent multi-thousand-token output spikes that bloat cached context across turns.
+- Default to focused CLI searches and targeted line ranges. Reuse earlier results until the files change.
+- Aim for 1,500 characters per routine result. Filter or count before printing. Avoid combining three or more file excerpts in one response. Expand only when needed for correctness.
+- Filter tool and skill catalogs by name. Never dump raw `ALL_TOOLS` entries or full catalogs.
+- Prefer CLI checks over screenshots. Combine related visual comparisons into one contact sheet.
 
-- **Bound file and shell reads:** Read targeted line ranges instead of whole files, avoid chaining multiple large reads in one command, and pass a tight `max_output_tokens` (around `800–1200`) on `exec_command`.
-- **Filter tool and skill discovery:** Never print raw `ALL_TOOLS` entries or full MCP skill catalogs (such as `list_roblox_skills` or `get_best_practices`). Project to names only (e.g. `.map(t => t.name)`) and slice or grep only the needed section before calling `text(...)`.
-- **Summarize inside scripts:** Aggregate, count, or filter inside `execute_luau`, Python, or JS instead of printing raw `:GetDescendants()` trees, full UI hierarchies, or large JSON blobs.
-- **Avoid Computer Use for routine checks:** Prefer CLI or MCP tools over `cua.getState()` and `cua.getBrowser()`, which dump large accessibility trees into context.
-- **Consolidate visual checks:** Avoid loading multiple images in a single turn (`view_image`, `screen_capture`, or `image_gen` batches). Stitch multi-variant renders or screenshots into one contact sheet (e.g. `ffmpeg` `tile=...`) before viewing.
+## Optional integrations
 
-## Prefer MCP tools for repository reads
-
-Choose the tool directly. Startup calls and hooks alone do not route subsequent reads.
-
-- For code navigation, prefer `mcp__serena__*` over `exec_command`. Call `initial_instructions` before coding and verify the active project. Use the symbol overview, definition and reference operations through `serena_repl` or the equivalent exposed tools. Read only the relevant bodies. If the backend is unavailable or results are incomplete, use context-mode for targeted text searches.
-- For other file reads, searches, logs and read-only checks, prefer `mcp__context_mode__ctx_*` over `exec_command`. Use `ctx_execute` for one focused read and `ctx_batch` for related checks. Query indexed results with `ctx_search` before repeating a command. Refresh results after edits.
-- Inside those calls, use `rtk` for verbose summaries such as `rtk git diff`. Use unfiltered output for parsing, exact review and diagnostics.
-- Fall back to bounded `exec_command` reads when MCP tools are unavailable, cannot access the target, or omit necessary detail. Preserve approval requirements and never retry a state-changing command just to recover output.
+- Try Serena for cross-file refactors or symbol lookups in large modules (roughly 250+ lines). Verify the active project and use `get_symbols_overview`, `find_symbol` or `find_referencing_symbols`. Read only the bodies you need. Cross-check incomplete results with `rg` before editing.
+- For Luau, check that the sourcemap is current when resolving Roblox imports. Use the project's `luau-lsp analyze` command for diagnostics when available.
+- Leave context-mode off by default. If already enabled, use it selectively for large logs or repeated queries over indexed data.
