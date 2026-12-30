@@ -17,7 +17,9 @@ Search by upstream project. Package names vary by source and release.
 - [ripgrep](https://github.com/BurntSushi/ripgrep) provides rg. [fd](https://github.com/sharkdp/fd) may be packaged as fd-find with executable fdfind.
 - [jq](https://jqlang.org/), [sd](https://github.com/chmln/sd) and [ast-grep](https://ast-grep.github.io/) have distinct purposes. Verify the publisher and project URL for short names.
 - Confirm [RTK](https://github.com/rtk-ai/rtk) is the command output proxy. Leave hooks and global initialization alone unless specifically approved.
-- [FFF](https://github.com/dmtrKovalenko/fff) and [Serena](https://github.com/oraios/serena) are optional integrations. For explicit setup requests, verify current upstream client instructions, project access, background services and indexing scope first.
+- context-mode, [FFF](https://github.com/dmtrKovalenko/fff) and [Serena](https://github.com/oraios/serena) are optional integrations. Check the client's connected tools first. Installing this skill does not connect services or enable hooks.
+
+For requested integration setup, verify upstream instructions and describe the client configuration, project access, indexing scope, data storage and background services before seeking approval. Include any global hooks explicitly. After setup, verify context-mode with a small sample query or Serena with a known symbol in the intended project.
 
 If no trusted match exists, stop that installation. Avoid guessed packages, new repositories, remote bootstrap scripts or switching managers silently.
 
