@@ -20,7 +20,11 @@ Prevent multi-thousand-token output spikes that bloat cached context across turn
 - **Avoid Computer Use for routine checks:** Prefer CLI or MCP tools over `cua.getState()` and `cua.getBrowser()`, which dump large accessibility trees into context.
 - **Consolidate visual checks:** Avoid loading multiple images in a single turn (`view_image`, `screen_capture`, or `image_gen` batches). Stitch multi-variant renders or screenshots into one contact sheet (e.g. `ffmpeg` `tile=...`) before viewing.
 
-## MCP tools
+## Prefer MCP tools for repository reads
 
-- Use **context-mode** for large logs and repeated searches. Run related checks with `ctx_batch` and retrieve only relevant excerpts with `ctx_search`.
-- Use **Serena** for code navigation. Read `initial_instructions` before coding, verify the active project, and look up symbol definitions and references before reading whole files. Fall back to `rg` if the language backend is unavailable.
+Choose the tool directly. Startup calls and hooks alone do not route subsequent reads.
+
+- For code navigation, prefer `mcp__serena__*` over `exec_command`. Call `initial_instructions` before coding and verify the active project. Use the symbol overview, definition and reference operations through `serena_repl` or the equivalent exposed tools. Read only the relevant bodies. If the backend is unavailable or results are incomplete, use context-mode for targeted text searches.
+- For other file reads, searches, logs and read-only checks, prefer `mcp__context_mode__ctx_*` over `exec_command`. Use `ctx_execute` for one focused read and `ctx_batch` for related checks. Query indexed results with `ctx_search` before repeating a command. Refresh results after edits.
+- Inside those calls, use `rtk` for verbose summaries such as `rtk git diff`. Use unfiltered output for parsing, exact review and diagnostics.
+- Fall back to bounded `exec_command` reads when MCP tools are unavailable, cannot access the target, or omit necessary detail. Preserve approval requirements and never retry a state-changing command just to recover output.

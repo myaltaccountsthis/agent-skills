@@ -5,7 +5,7 @@ description: Keep context small during repository searches, symbol lookups, targ
 
 # Bundled Utilities
 
-Prefer an available tool that answers the question in one focused call. Skip setup when a built-in operation is sufficient. This skill contains instructions only.
+Follow the tool preferences below for repository reads. Skip setup when existing tools suffice. This skill contains instructions only.
 
 ## Keep context small
 
@@ -14,10 +14,14 @@ Prefer an available tool that answers the question in one focused call. Skip set
 - Count, filter or summarize data inside scripts before returning it. For example, return matching paths from a scene tree instead of printing every descendant.
 - Prefer CLI or MCP tools for routine checks. When visual comparison matters, combine variants into one contact sheet before viewing.
 
-## Use connected tools when available
+## Prefer MCP tools for repository reads
 
-- **context-mode** — For large logs or related checks, use `ctx_batch` with focused queries. Use `ctx_search` to retrieve relevant excerpts from indexed results without rerunning commands. If unavailable, filter at the source and cap displayed output.
-- **Serena** — Before coding with Serena, call `initial_instructions` and verify the active project root. With a working language backend, look up definitions and references before reading whole files. Verify stale results against current files. If unsupported, use `rg` to find candidates and inspect the surrounding code.
+Choose the tool directly. Startup calls and hooks alone do not route subsequent reads.
+
+- For code navigation, prefer `mcp__serena__*` over `exec_command`. Call `initial_instructions` before coding and verify the active project. Use the symbol overview, definition and reference operations through `serena_repl` or the equivalent exposed tools. Read only the relevant bodies. If the backend is unavailable or results are incomplete, use context-mode for targeted text searches.
+- For other file reads, searches, logs and read-only checks, prefer `mcp__context_mode__ctx_*` over `exec_command`. Use `ctx_execute` for one focused read and `ctx_batch` for related checks. Query indexed results with `ctx_search` before repeating a command. Refresh results after edits.
+- Inside those calls, use `rtk` for verbose summaries such as `rtk git diff`. Use unfiltered output for parsing, exact review and diagnostics.
+- Fall back to bounded `exec_command` reads when MCP tools are unavailable, cannot access the target, or omit necessary detail. Preserve approval requirements and never retry a state-changing command just to recover output.
 - For repeated file searches, use an already connected FFF index after checking its root and freshness.
 
 ## Choose the smallest useful result
@@ -28,7 +32,6 @@ Prefer an available tool that answers the question in one focused call. Skip set
 - Extract selected JSON fields with `jq -c '{name, version}' package.json` when that file exists. Compact output alone can still be large. Use ConvertFrom-Json in PowerShell if needed.
 - Use ast-grep for structural matches in supported languages. Preview with a search such as `ast-grep run --lang js -p 'console.log($A)' src`. Check parser support before rewriting. Lua support alone does not cover typed Luau.
 - Prefer targeted patches for edits. For repeated literal replacements preview with `sd -p -F 'old' 'new' path/to/file`. Removing -p edits files in place. Check scope, encoding, line endings and the final diff. Preserve existing user changes.
-- Use an existing RTK installation for a first look at verbose human-readable output, e.g. `rtk git diff`. Use raw output for machine input, exact review and missing diagnostics. Preserve exit status and avoid rerunning side-effecting commands to recover logs.
 
 Examples assume PowerShell or a POSIX shell. Adapt quoting for other shells. When comparing methods, include tool arguments, returned output, retries, setup and elapsed time for the same correct result.
 
